@@ -19,7 +19,8 @@ const server = http.createServer(app);
 const allowedOrigin = [
     'http://localhost:5174',
     'http://localhost:5173',
-]
+    process.env.FRONTEND_URL
+].filter(Boolean);
 
 const io = new Server(server, {
     cors: {
@@ -68,9 +69,14 @@ app.use(errorHandler);
 
 const PORT = process.env.PORT || 5000;
 
-server.listen(
-    PORT,
-    console.log(`Server running in ${process.env.NODE_ENV} mode on port ${PORT}`)
-);
+if (process.env.NODE_ENV !== "production") {
+    server.listen(PORT, () => {
+        console.log(
+            `Server running in ${process.env.NODE_ENV} mode on port ${PORT}`
+        );
+    });
+}
 
+export { app, server };
+export default app;
 
